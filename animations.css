@@ -1,0 +1,315 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #222;
+}
+
+.container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  background: #444;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.ball {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle at 30% 30%, #ff4, #fa0);
+  border-radius: 50%;
+}
+
+/* ---------- 1. Falling ---------- */
+.falling {
+  animation: fall 2s linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    top: -50px;
+  }
+  100% {
+    top: 300px;
+  }
+}
+
+/* ---------- 2. Bouncing ---------- */
+.bouncing {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    top: 0;
+  }
+  50% {
+    top: 250px;
+  }
+}
+
+/* ---------- 3. Drop ---------- */
+.drop {
+  animation: drop 1s cubic-bezier(0.3, 0.7, 0.4, 1.2) forwards;
+}
+
+@keyframes drop {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 250px;
+  }
+}
+
+/* ---------- 4. Pattern ---------- */
+.pattern {
+  animation: pattern 4s linear infinite;
+}
+
+@keyframes pattern {
+  0% {
+    top: 0;
+    left: 0;
+  }
+  25% {
+    top: 0;
+    left: 250px;
+  }
+  50% {
+    top: 250px;
+    left: 250px;
+  }
+  75% {
+    top: 250px;
+    left: 0;
+  }
+  100% {
+    top: 0;
+    left: 0;
+  }
+}
+
+/* ---------- 5. Zoom out ---------- */
+.zoomout {
+  animation: zoomout 2s ease-out forwards;
+}
+
+@keyframes zoomout {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.1);
+  }
+}
+
+/* ---------- 6. Zoom in ---------- */
+.zoomin {
+  animation: zoomin 2s ease-out forwards;
+}
+
+@keyframes zoomin {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(5);
+  }
+}
+
+/* ---------- 7. Fade out ---------- */
+.fadeout {
+  animation: fadeout 2s ease-out forwards;
+}
+
+@keyframes fadeout {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- 8. Fade in ---------- */
+.fadein {
+  opacity: 0;
+  animation: fadein 2s ease-out forwards;
+}
+
+@keyframes fadein {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ---------- 9. Rotation ---------- */
+.rotation {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 10. Rotation II ---------- */
+.rotation2 {
+  transform-origin: -100px center;
+  animation: spin2 2s linear infinite;
+}
+
+@keyframes spin2 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 11. Glow ---------- */
+.glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 0px yellow);
+  }
+  to {
+    filter: drop-shadow(0 0 20px yellow);
+  }
+}
+
+/* ---------- 12. Blur to gray ---------- */
+.blurgray {
+  animation: blurgray 3s ease-in-out infinite alternate;
+}
+
+@keyframes blurgray {
+  0% {
+    transform: translateX(0) rotate(0);
+    filter: none;
+  }
+  50% {
+    transform: translateX(250px) rotate(180deg);
+    filter: grayscale(1) blur(3px);
+  }
+  100% {
+    transform: translateX(0) rotate(360deg);
+    filter: none;
+  }
+}
+
+/* ---------- 13. Pulse ---------- */
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- 14. Overshoot ---------- */
+.overshoot {
+  animation: overshoot 2s cubic-bezier(0.5, 1.5, 0.5, 1) forwards;
+}
+
+@keyframes overshoot {
+  0% {
+    transform: translateX(0);
+  }
+  80% {
+    transform: translateX(280px);
+  }
+  100% {
+    transform: translateX(250px);
+  }
+}
+
+/* ---------- 15. Bounce ---------- */
+.bounce {
+  animation: bounce2 2s ease-out forwards;
+}
+
+@keyframes bounce2 {
+  0% {
+    top: 0;
+  }
+  50% {
+    top: 250px;
+  }
+  70% {
+    top: 200px;
+  }
+  85% {
+    top: 250px;
+  }
+  95% {
+    top: 230px;
+  }
+  100% {
+    top: 250px;
+  }
+}
+
+/* ---------- 16. Squash ---------- */
+.squash {
+  animation: squash 4s ease-in-out infinite;
+}
+
+@keyframes squash {
+  0% {
+    top: 0;
+    left: 0;
+    transform: scale(1);
+  }
+  25% {
+    top: 0;
+    left: 250px;
+    transform: scale(1.2, 0.8);
+  }
+  30% {
+    transform: scale(1);
+  }
+  50% {
+    top: 250px;
+    left: 250px;
+    transform: scale(0.8, 1.2);
+  }
+  55% {
+    transform: scale(1);
+  }
+  75% {
+    top: 250px;
+    left: 0;
+    transform: scale(1.2, 0.8);
+  }
+  80% {
+    transform: scale(1);
+  }
+  100% {
+    top: 0;
+    left: 0;
+    transform: scale(0.8, 1.2);
+  }
+}
